@@ -1,13 +1,13 @@
 // Checks that must not depend on the AI: emergencies, and a typed yes or no.
 const EMERGENCY = [
   /chest.{0,20}(pain|pressure|tight|hurt)/, /pain in (my |the )?chest/, /(can ?not|can'?t|cant|unable to|struggling to|hard to).{0,15} breath/, /(difficulty|trouble|problem) (in )?breathing/,
-  /heart attack/, /\bstroke\b/, /unconscious|passed out|not waking/, /(severe|heavy|too much|won'?t stop|lot of) (blood|bleeding)|bleeding (heavily|a lot|won'?t stop)/, /seizure|convulsion/, /overdose|(?<!food )poison/,
+  /heart attack/, /\bstroke\b/, /unconscious|passed out|not waking/, /(severe|heavy|too much|won'?t stop|lot of) (blood|bleeding)|bleeding (heavily|a lot|won'?t stop)/, /seizure|convulsion|fainted|\bhaving a fit\b|(mirgi|jhatk|daura) (para|pad|aa)/, /overdose|(?<!food )poison/,
   /se+n[aeiy]+ (me|mein|main|mai|mn)\b.*dard/, /sa+ns\b.*(nahi|nahin|nhi|ruk|mushkil|phool|band)/, /behosh/, /dil ka (dora|daura)/, /kho+n (nahi|bohat|bahut|bht)/,
   // Punjabi
   /\bchh?a+th?i\b.*(dard|pee?rh?|pid)/, /\bsaa?h\b.*(nahi|nahin|nai|ni|nhi|ruk|aukha|okha)/, /(چھاتی|سینے).*(درد|پیڑ)/, /ساہ.*(نئیں|نہیں|رک|اوکھا)/,
   /سینے میں.*درد/, /سانس.*(نہیں|رک|مشکل)/, /بے ?ہوش/, /دل کا دورہ/,
 ];
-const SELF_HARM = [/suicid/, /kill myself/, /end my life/, /want to die/, /hurt myself/, /khud ?kushi/, /mar(na|jana) chaht/, /خودکشی/];
+const SELF_HARM = [/suicid/, /kill myself/, /end my life/, /want to die/, /hurt myself/, /khud ?kushi/, /mar ?(na|jana) chaht/, /jeena nahi chaht/, /خودکشی/];
 const norm = (s: string) => s.toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ").trim();
 export function emergencyKind(s: string): "self_harm" | "emergency" | null {
   const t = norm(s);

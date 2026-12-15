@@ -18,7 +18,7 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Database checks take milliseconds, so keep the loading message up long enough to read. */
 async function show<T>(status: Status, text: string, work: Promise<T>): Promise<T> {
   status(text);
-  return (await Promise.all([work, pause(900)]))[0];
+  return (await Promise.all([work, pause(400)]))[0];
 }
 const say = (lang: Lang, en: string, ur: string) => (lang === "ur" ? ur : en);
 const shortName = (d: Doctor) => d.name.split(" ").slice(0, 2).join(" ");
@@ -31,6 +31,7 @@ export const loadMessages = (userId: string) =>
 
 const EMERGENCY_TEXT = "This could be an emergency, so I have not booked anything. Please call 1122 now, or go to the nearest emergency department straight away. If someone is near you, ask them to help.";
 const EMERGENCY_UR = "Yeh emergency ho sakti hai, is liye maine koi booking nahi ki. Abhi 1122 par call karein, ya foran qareebi hospital ki emergency mein jayein. Koi paas ho to us se madad lein.";
+const SELF_HARM_UR = "Mujhe bohat afsos hai ke aap aisa mehsoos kar rahe hain. Aap ko abhi madad milni chahiye, sirf booking kaafi nahi. Abhi 1122 par call karein ya qareebi emergency mein jayein, aur kisi bharosemand shakhs ko apne paas rehne ko kahein.";
 const SELF_HARM_TEXT = "I'm really sorry you are feeling this way. You deserve help right now, and a booking is not enough. Please call 1122 or go to the nearest emergency department now, and ask someone you trust to stay with you.";
 
 function problemText(p: Problem, lang: Lang, d: Doctor, date: string, time: string | null) {
@@ -94,7 +95,7 @@ export async function handleMessage(userId: string, message: string, pick: strin
   const pending = await pendingProposal(userId);
   if (danger) {
     if (pending) await declineProposal(userId, pending.id);
-    return { tone: "emergency", text: danger === "self_harm" ? SELF_HARM_TEXT : say(guess, EMERGENCY_TEXT, EMERGENCY_UR) };
+    return { tone: "emergency", text: danger === "self_harm" ? say(guess, SELF_HARM_TEXT, SELF_HARM_UR) : say(guess, EMERGENCY_TEXT, EMERGENCY_UR) };
   }
 
   // 2. A typed yes or no. "Yes" only counts for the card that is the latest thing on screen.
