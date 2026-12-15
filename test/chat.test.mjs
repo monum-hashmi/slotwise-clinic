@@ -21,6 +21,7 @@ const CASES = [
   ["bilal", ["I'm busy the day after tomorrow, can we move my appointment to Friday, same time?", (r) => card(r) === `reschedule ${D}18 11:00` && r.statuses.some((s) => s.includes("Dr. Nadia's availability on Friday 18 December")),
     "yes", async (r) => r.tone === "success" && (await booked("bilal")) === `nadia ${D}18 11:00`]],
   ["bilal", ["parson busy hoon, Friday kar do", (r) => card(r) === `reschedule ${D}18 11:00`, "nahi rehne do", async (r) => !r.proposal && (await booked("bilal")) === `nadia ${D}17 11:00`]],
+  ["bilal", ["Main parson masroof aan, meri appointment jumme nu kar deo", (r) => card(r) === `reschedule ${D}18 11:00`, "aho kar deo", async () => (await booked("bilal")) === `nadia ${D}18 11:00`]],
   ["usama", ["Something came up tomorrow. Push my dentist visit to Friday at 5 please", (r) => card(r) === `reschedule ${D}18 17:00`]],
   ["rabia", ["Can we shift my child's appointment to Friday same time?", (r) => card(r) === "no card" && !!slots(r) && /does not work/.test(r.text)]],
   ["hira", ["Book me with the dentist on Wednesday at 4", (r) => card(r) === "no card" && /already booked/.test(r.text) && slots(r).startsWith(`${D}16 15:30, ${D}16 16:30`),

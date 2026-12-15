@@ -164,6 +164,8 @@ async function act(userId: string, u: Understood, doctors: Doctor[], mine: Await
       return { text: `${t("Our doctors (closed Saturday and Sunday):", "Hamare doctors (Saturday aur Sunday band):")}\n${doctorList}` };
     case "greeting":
     case "other":
+      // An unclear answer while a card is waiting: ask again instead of guessing.
+      if (pending) return { text: t(`Please confirm or cancel this first. ${pending.summary}`, `Pehle is ka jawab dein, haan ya nahi: ${pending.summary}`), proposal: pending };
       return { text: t("I can book, move or cancel your clinic appointments. For example: \"Book the dentist on Friday at 4\".", "Main aap ki appointment book, move ya cancel kar sakta hoon. Misal: \"Friday 4 baje dentist book kar do\".") };
     case "availability":
     case "book": {
